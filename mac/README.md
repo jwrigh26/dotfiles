@@ -117,21 +117,53 @@ The [Colima FAQ](https://github.com/abiosoft/colima/blob/main/docs/FAQ.md) cover
 
 The official quickstart uses GitHub Copilot in its examples. With Claude Code, only the setup command is different.
 
-You need [Claude Code](https://www.anthropic.com/claude-code) installed first. Then, in your terminal, install Spec Kit and create a project:
+You need [Claude Code](https://www.anthropic.com/claude-code) installed first. Then install Spec Kit once per Mac:
 
 ```sh
 uv tool install specify-cli
+```
+
+Next, pick the case that matches your project. If the project has a `.specify` folder, it already uses Spec Kit.
+
+### A new project
+
+```sh
 cd ~/workspace/personal
 specify init my-project --integration claude
 cd my-project
 claude
 ```
 
-To add Spec Kit to a project you already have, commit your work first, because this can replace files that have the same names as Spec Kit's. Then run this from the project's main folder:
+### A project that already uses Spec Kit
+
+**Don't run `specify init` here.** With `--force`, it overwrites Spec Kit templates and skills that your team has customized. Start with this check, which changes nothing:
+
+```sh
+specify integration status
+```
+
+- **If "Installed integrations" includes `claude`:** there's nothing to set up. Open `claude` in the project and carry on.
+- **If it doesn't:** commit your work, then add Claude Code next to the agent the project already uses:
+
+  ```sh
+  specify integration install claude
+  ```
+
+  If it stops with a message about "multi-install safe", run it again with `--force` at the end. For this command, `--force` only allows a second agent. It doesn't overwrite your files. Avoid the `switch` command it also suggests, because that removes the other agent's setup.
+
+To refresh Spec Kit's own files after a new release, use `specify integration upgrade claude`. It stops if someone has edited those files. Don't add `--force` to this one, because here it does overwrite the edits.
+
+### An existing project without Spec Kit
+
+Commit your work first, so you can see and undo every change. Then run this from the project's main folder:
 
 ```sh
 specify init --here --force --integration claude
 ```
+
+It leaves your own code alone, but it can replace files that have the same names as Spec Kit's.
+
+### The steps
 
 Type the next steps in Claude's chat, not in the terminal. Run them one at a time and review each result before you go on:
 
@@ -151,6 +183,7 @@ Learn more:
 - [Claude Code setup](https://github.github.io/spec-kit/integrations/claude.html)
 - [Quickstart](https://github.github.io/spec-kit/quickstart.html): the steps work the same in Claude Code. Use `--integration claude` where it says `--integration copilot`.
 - [Adding Spec Kit to an existing project](https://github.github.io/spec-kit/how-to/existing-projects.html)
+- [Upgrading Spec Kit safely](https://github.github.io/spec-kit/upgrade.html)
 
 ## Shortcuts in these configs
 
