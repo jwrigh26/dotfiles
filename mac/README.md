@@ -45,7 +45,7 @@ Work down the list and skip anything you don't need. Run the first command to ch
 | tmux | Several terminals in one window | `tmux new -s main` | [tmux: Getting Started](https://github.com/tmux/tmux/wiki/Getting-Started) |
 | nvm | Node.js versions | `nvm install --lts` | [nvm README](https://github.com/nvm-sh/nvm) |
 | uv | Python versions, packages and tools | `uv python install 3.13` | [uv guides](https://docs.astral.sh/uv/guides/) |
-| Spec Kit | Spec-driven development with AI agents | `uv tool install specify-cli` | [Quickstart](https://github.github.com/spec-kit/quickstart.html) |
+| Spec Kit | Spec-driven development with AI agents | `uv tool install specify-cli` | [Spec Kit with Claude Code](#spec-kit-with-claude-code) |
 | Colima | Runs Docker without Docker Desktop | `colima start` | [Colima README](https://github.com/abiosoft/colima) |
 | Docker | Containers | `docker run --rm hello-world` | [Docker workshop](https://docs.docker.com/get-started/workshop/), [Compose quickstart](https://docs.docker.com/compose/gettingstarted/) |
 | Tailscale | Private network between your devices | Open the app and sign in | [Install on macOS](https://tailscale.com/docs/install/mac) |
@@ -112,6 +112,45 @@ brew link --overwrite docker
 ```
 
 The [Colima FAQ](https://github.com/abiosoft/colima/blob/main/docs/FAQ.md) covers more problems.
+
+## Spec Kit with Claude Code
+
+The official quickstart uses GitHub Copilot in its examples. With Claude Code, only the setup command is different.
+
+You need [Claude Code](https://www.anthropic.com/claude-code) installed first. Then, in your terminal, install Spec Kit and create a project:
+
+```sh
+uv tool install specify-cli
+cd ~/workspace/personal
+specify init my-project --integration claude
+cd my-project
+claude
+```
+
+To add Spec Kit to a project you already have, commit your work first, because this can replace files that have the same names as Spec Kit's. Then run this from the project's main folder:
+
+```sh
+specify init --here --force --integration claude
+```
+
+Type the next steps in Claude's chat, not in the terminal. Run them one at a time and review each result before you go on:
+
+| Step | What it does |
+| --- | --- |
+| `/speckit-constitution` | Sets the project's ground rules. Run it once per project. |
+| `/speckit-specify` | Describes what to build and why |
+| `/speckit-plan` | Chooses the tech stack and design |
+| `/speckit-tasks` | Breaks the plan into tasks |
+| `/speckit-implement` | Builds it |
+| `/speckit-converge` | Finds anything still missing. If it adds tasks, run `/speckit-implement` again. |
+
+Add your own words after the first three, for example `/speckit-specify Build a photo organizer with albums grouped by date`.
+
+Learn more:
+
+- [Claude Code setup](https://github.github.io/spec-kit/integrations/claude.html)
+- [Quickstart](https://github.github.io/spec-kit/quickstart.html): the steps work the same in Claude Code. Use `--integration claude` where it says `--integration copilot`.
+- [Adding Spec Kit to an existing project](https://github.github.io/spec-kit/how-to/existing-projects.html)
 
 ## Shortcuts in these configs
 
