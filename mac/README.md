@@ -45,7 +45,7 @@ Work down the list and skip anything you don't need. Run the first command to ch
 | tmux | Several terminals in one window | `tmux new -s main` | [tmux: Getting Started](https://github.com/tmux/tmux/wiki/Getting-Started) |
 | nvm | Node.js versions | `nvm install --lts` | [nvm README](https://github.com/nvm-sh/nvm) |
 | uv | Python versions, packages and tools | `uv python install 3.13` | [uv guides](https://docs.astral.sh/uv/guides/) |
-| Spec Kit | Spec-driven development with AI agents | `uv tool install specify-cli` | [Quickstart](https://github.github.com/spec-kit/quickstart.html) |
+| Spec Kit | Spec-driven development with AI agents | `uv tool install specify-cli` | [Spec Kit with Claude Code](#spec-kit-with-claude-code) |
 | Colima | Runs Docker without Docker Desktop | `colima start` | [Colima README](https://github.com/abiosoft/colima) |
 | Docker | Containers | `docker run --rm hello-world` | [Docker workshop](https://docs.docker.com/get-started/workshop/), [Compose quickstart](https://docs.docker.com/compose/gettingstarted/) |
 | Tailscale | Private network between your devices | Open the app and sign in | [Install on macOS](https://tailscale.com/docs/install/mac) |
@@ -112,6 +112,78 @@ brew link --overwrite docker
 ```
 
 The [Colima FAQ](https://github.com/abiosoft/colima/blob/main/docs/FAQ.md) covers more problems.
+
+## Spec Kit with Claude Code
+
+The official quickstart uses GitHub Copilot in its examples. With Claude Code, only the setup command is different.
+
+You need [Claude Code](https://www.anthropic.com/claude-code) installed first. Then install Spec Kit once per Mac:
+
+```sh
+uv tool install specify-cli
+```
+
+Next, pick the case that matches your project. If the project has a `.specify` folder, it already uses Spec Kit.
+
+### A new project
+
+```sh
+cd ~/workspace/personal
+specify init my-project --integration claude
+cd my-project
+claude
+```
+
+### A project that already uses Spec Kit
+
+**Don't run `specify init` here.** With `--force`, it overwrites Spec Kit templates and skills that your team has customized. Start with this check, which changes nothing:
+
+```sh
+specify integration status
+```
+
+- **If "Installed integrations" includes `claude`:** there's nothing to set up. Open `claude` in the project and carry on.
+- **If it doesn't:** commit your work, then add Claude Code next to the agent the project already uses:
+
+  ```sh
+  specify integration install claude
+  ```
+
+  If it stops with a message about "multi-install safe", run it again with `--force` at the end. For this command, `--force` only allows a second agent. It doesn't overwrite your files. Avoid the `switch` command it also suggests, because that removes the other agent's setup.
+
+To refresh Spec Kit's own files after a new release, use `specify integration upgrade claude`. It stops if someone has edited those files. Don't add `--force` to this one, because here it does overwrite the edits.
+
+### An existing project without Spec Kit
+
+Commit your work first, so you can see and undo every change. Then run this from the project's main folder:
+
+```sh
+specify init --here --force --integration claude
+```
+
+It leaves your own code alone, but it can replace files that have the same names as Spec Kit's.
+
+### The steps
+
+Type the next steps in Claude's chat, not in the terminal. Run them one at a time and review each result before you go on:
+
+| Step | What it does |
+| --- | --- |
+| `/speckit-constitution` | Sets the project's ground rules. Run it once per project. |
+| `/speckit-specify` | Describes what to build and why |
+| `/speckit-plan` | Chooses the tech stack and design |
+| `/speckit-tasks` | Breaks the plan into tasks |
+| `/speckit-implement` | Builds it |
+| `/speckit-converge` | Finds anything still missing. If it adds tasks, run `/speckit-implement` again. |
+
+Add your own words after the first three, for example `/speckit-specify Build a photo organizer with albums grouped by date`.
+
+Learn more:
+
+- [Claude Code setup](https://github.github.io/spec-kit/integrations/claude.html)
+- [Quickstart](https://github.github.io/spec-kit/quickstart.html): the steps work the same in Claude Code. Use `--integration claude` where it says `--integration copilot`.
+- [Adding Spec Kit to an existing project](https://github.github.io/spec-kit/how-to/existing-projects.html)
+- [Upgrading Spec Kit safely](https://github.github.io/spec-kit/upgrade.html)
 
 ## Shortcuts in these configs
 
