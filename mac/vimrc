@@ -1,0 +1,30 @@
+" Map 'jk' to exit insert mode
+inoremap jk <Esc>
+
+" Display absolute line number for the current line
+set number
+
+" Display relative line numbers for all other lines
+set relativenumber
+
+" 1. Color: syntax highlighting, a dark theme and a highlighted current line
+syntax on
+filetype plugin indent on
+set background=dark
+silent! colorscheme habamax
+set cursorline
+
+" 2. Search: jump to matches as you type, and ignore case unless you type a capital
+set incsearch hlsearch
+set ignorecase smartcase
+
+" 3. Clipboard: y and p share the Mac clipboard, so Cmd+C and Cmd+V work with Vim
+if has('clipboard')
+  set clipboard=unnamed
+endif
+
+" 4. Space shortcuts: Space w saves, Space q quits, Space h clears search highlights
+let mapleader = " "
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+nnoremap <leader>h :nohlsearch<CR>

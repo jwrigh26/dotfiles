@@ -1,0 +1,62 @@
+# ~/.zshrc
+
+# --- Homebrew ---
+# Apple Silicon Macs use /opt/homebrew and Intel Macs use /usr/local.
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# --- PATH ---
+# ~/.local/bin holds uv tools such as specify. Keep it ahead of Homebrew.
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+# --- Completions (after Homebrew, so its completions are found) ---
+autoload -Uz compinit && compinit
+
+# --- Prompt: user@host, folder, git branch ---
+parse_git_branch() {
+  git branch 2> /dev/null | sed -n -e 's/^\* \(.*\)/[\1]/p'
+}
+COLOR_DEF='%f'
+COLOR_USR='%F{243}'
+COLOR_DIR='%F{197}'
+COLOR_GIT='%F{39}'
+NEWLINE=$'\n'
+setopt PROMPT_SUBST
+PROMPT='${COLOR_USR}%n@%M ${COLOR_DIR}%d ${COLOR_GIT}$(parse_git_branch)${COLOR_DEF}${NEWLINE}%% '
+
+# --- Node.js: nvm ---
+# nvm lets each project use its own Node version. Homebrew handles everything else.
+export NVM_DIR="$HOME/.nvm"
+if [[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ]]; then
+  source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+  nvm use default > /dev/null 2>&1
+fi
+
+# --- Python: uv ---
+# uv does for Python what nvm does for Node, and replaces pip and venv too.
+#   uv python install 3.13    install a Python version
+#   uv init / uv add <pkg>    start a project, add a package
+#   uv run script.py          run inside the project's environment
+#   uv tool install <tool>    install a command line tool, such as specify-cli
+# The system python3 stays Apple's.
+
+# --- Docker and databases ---
+# Each alias opens a shell in a running container of that name. See README.md.
+export DOCKER_COMPOSE='docker-compose'
+alias db='docker exec -it mongo8 mongosh'
+alias pg='docker exec -it postgres psql -U postgres'
+alias rds='docker exec -it redis redis-cli'
+
+# --- Tailscale ---
+alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
+
+# --- Workspaces ---
+# Projects live in ~/workspace. README.md shows how to create the folders.
+export DEV_ROOT="$HOME/workspace"
+alias cdev='cd "$DEV_ROOT"'
+alias cwork='cd "$DEV_ROOT/work"'
+alias cper='cd "$DEV_ROOT/personal"'
+alias cexp='cd "$DEV_ROOT/experiments"'
